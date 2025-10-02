@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { asyncUpdateProduct } from '../../actions/productActions';
 import { asyncDeleteProduct } from '../../actions/productActions';
 const ProductDetails = () => {
-  const { id } = useParams();
+  //const { id } = useParams();
   console.log("Param id:", id);
 
   //const
