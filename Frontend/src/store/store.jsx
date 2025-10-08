@@ -8,7 +8,7 @@ import cartSlice from '../reducers/cartSlice'
 export const store = configureStore({
   reducer: {
     //slices 
-    useReducer:userSlice,//reducer exported from userSlice is linked with store
+    userReducer:userSlice,//reducer exported from userSlice is linked with store
     productReducer:productSlice,
     cartReducer:cartSlice
   },

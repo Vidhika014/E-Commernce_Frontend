@@ -8,20 +8,45 @@ import CreateProduct from '../pages/admin/CreateProduct'
 import ProductDetails from '../pages/admin/ProductDetails'
 import UserProfile from '../pages/users/UserProfile'
 import { useSelector } from 'react-redux'
+import PageNotFound from '../pages/PageNotFound'
+import AuthWrapper from './AuthWrapper'
+import Cart from '../pages/Cart'
 const Mainroutes = () => {
-const user= useSelector((state)=>state.useReducer.users);
+const user= useSelector((state)=>state.userReducer.users);
   console.log(user);
   return (
     <Routes>
     <Route path="/"  element={ user? <Products/>:<Home/>} />
        <Route path="/products"  element={<Products/>} />
         <Route path="/login"  element={<Login/>} />
-         <Route path="/admin/create-product"  element={<CreateProduct/>} />
-           <Route path="/user-profile"  element={<UserProfile/>} />
+     <Route path="*"  element={<PageNotFound/>} />
        
-         <Route path="/product/:id"  element={<ProductDetails/>} />
-          <Route path="/register"  element={<Register/>} />
+         <Route path="/admin/create-product" 
          
+         element={
+        < AuthWrapper>
+         <CreateProduct/>
+         
+         </AuthWrapper>} />
+           <Route path="/user-profile/:id"  element={
+             < AuthWrapper>
+            <UserProfile/>
+            </AuthWrapper>} />
+       
+         <Route path="/product/:id"  
+         element={<AuthWrapper>
+          <ProductDetails/>
+          </AuthWrapper>} />
+          
+          <Route path="/register" 
+           element={<AuthWrapper>
+            <Register/>
+            </AuthWrapper>} />
+
+      <Route path="/cart" 
+           element={<AuthWrapper>
+            <Cart/>
+            </AuthWrapper>} />
          {/* //UpdateProduct */}
 
 

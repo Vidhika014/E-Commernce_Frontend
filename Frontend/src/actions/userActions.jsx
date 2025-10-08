@@ -45,3 +45,23 @@ import { loaduser } from '../reducers/userSlice';
         console.log(error);
     }
   }
+//update user
+ export const asyncUpdateUser=(id,user)=>async(dispatch,getState)=>{
+    try{
+      const {data}=await axios.patch(`/users/${id}`,user);
+      console.log(data)
+      localStorage.setItem('user',JSON.stringify(data));
+      dispatch(asyncCurrentUser());
+    }catch(error){
+        console.log(error);
+    }
+  }
+//dkete user
+export const asyncDeleteUser=(id)=>async(dispatch,getState)=>{
+    try{
+      const {data}=await axios.delete(`/users/${id}`);
+      dispatch(asynLogoutUser)
+    }catch(error){
+        console.log(error);
+    }
+  }

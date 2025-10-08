@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom'
 const Nav = () => {
    const dispatch=useDispatch();
    const  navigate=useNavigate();
-   const user= useSelector((state)=>state.useReducer.users);
+   const user= useSelector((state)=>state.userReducer.users);
    
   const LogoutHandler=()=>{
    dispatch( asynLogoutUser());
@@ -24,8 +24,8 @@ const Nav = () => {
         {user?
         (<>
         <NavLink to='/admin/create-product'>Create Product</NavLink>
-        <NavLink to='/admin/user-profile'>Settings</NavLink>
-
+        <NavLink to='/user-profile'>Settings</NavLink>
+        <NavLink to='/cart'>Cart</NavLink>
         <button onClick={LogoutHandler}>Log Out</button>
 
         </>):
@@ -37,6 +37,7 @@ const Nav = () => {
         {/* <NavLink to='/admin/updaet-product/:id'>Create Product </NavLink>
         <NavLink to='/admin/delete-product/:id'>Delete Product </NavLink> */}
  
+
 
 
 

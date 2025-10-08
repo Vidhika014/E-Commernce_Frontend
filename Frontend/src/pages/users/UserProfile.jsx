@@ -1,42 +1,78 @@
-     import React from 'react'
-     
+import React from 'react'
+import { useForm } from 'react-hook-form';
+import { useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { asyncDeleteUser, asyncUpdateUser } from '../../actions/userActions';
      const UserProfile = () => {
-       return (
-         <div>
-          <form onSubmit={handleSubmit(UpdateProductHandler)} className="flex flex-col w-[50%]">
+    const {id} =useParams();
+
+       console.log("Param id:", id);
+
+  // const
+  // {usersReducer:{userss},
+  
+  //  userReducer:{users}} = useSelector((state) => state);
+const users = useSelector((state) => state.useReducer?.users);
+const LogutUserHandler=()=>{
+  console.log(user)
+}
+
+
+const DeleteHandler=()=>{
+  dispatch(asyncDeleteUser(users.id));
+  Navigate('/login')
+}
+  const { register, reset, handleSubmit } = useForm({
+//2 way binding
+    defaultValues:{
+      username:users?.username,
+       email:users?.email,
+      password:users?.password
+    }}
+  );
+    const dispatch =useDispatch();
+    const Navigate =useNavigate();
+  const UpdateusersHandler = (users) => {
+    console.log(users);
+    dispatch(asyncUpdateUser(users.id,users))
+    Navigate('/users');}
+   // dispatch(asyncRegisterusers(users));//this data has to be dispatched not exported in redux
+   
+  
+  return  users?(
+    <div>
+           <form onSubmit={handleSubmit(UpdateusersHandler)} className="flex flex-col w-[50%]">
 
       <input
-        {...register('image')}
+        {...register('username')}
         className="outline-0 border-b p-2 text-2xl"
         type="url"
         placeholder="link"
       />
        <input
-        {...register('price')}
+        {...register('email')}
         className="outline-0 border-b p-2 text-2xl"
-        type="price"
-        placeholder="price"
-      />
-      <textarea
-        {...register('description')}
-        className="outline-0 border-b p-2 text-2xl"
-        
-        placeholder="enter the descrition"
-      ></textarea>
+        type="email"
+        placeholder="EMAIL"
+        />
+ 
       
            <input
-        {...register('category')}
+        {...register('password')}
         className="outline-0 border-b p-2 text-2xl"
-        type="text"
-        placeholder="category-name"
+        type="password"
+        placeholder="*****"
       />
-      <button className=' px-4 py-2 mt-5 mb-5 bg-blue-800 w-[40%]'>Update Product</button>
-           <button className=' px-4 py-2 mt-5 mb-5 bg-red-800 w-[40%]' onClick={()=>DeleteHandler}>Delete</button>
+      <button className=' px-4 py-2 mt-5 mb-5 bg-blue-800 w-[40%]'>Update users</button>
+           <button className=' px-4 py-2 mt-5 mb-5 bg-red-800 w-[40%]' onClick={DeleteHandler}>Delete</button>
 
     </form>
-          
-          </div>
-       )
-     }
+      </div>
+   
+  ):"loading.......";
+};
+
      
      export default UserProfile     

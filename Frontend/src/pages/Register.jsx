@@ -12,6 +12,7 @@ function Register() {
     user.id = nanoid();
     console.log(user);
     user.isAdmin=false;
+    user.cart=[];
     dispatch(asyncRegisterUser(user));//this data has to be dispatched not exported in redux
     Navigate('/login');
     reset(); // optional: reset form after submit

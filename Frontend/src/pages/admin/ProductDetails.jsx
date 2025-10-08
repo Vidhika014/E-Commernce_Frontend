@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { use } from 'react'
 import { useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux';
 import { useForm } from 'react-hook-form';
@@ -7,15 +7,15 @@ import { useNavigate } from 'react-router-dom';
 import { asyncUpdateProduct } from '../../actions/productActions';
 import { asyncDeleteProduct } from '../../actions/productActions';
 const ProductDetails = () => {
-  //const { id } = useParams();
-  console.log("Param id:", id);
+  const {id} =useParams();
+   console.log("Param id:", id);
 
-  //const
+  // const
   // {productReducer:{products},
   
-  // userReducer:{users}} = useSelector((state) => state);
+  //  userReducer:{users}} = useSelector((state) => state);
   const products = useSelector((state) => state.productReducer?.products);
-const users = useSelector((state) => state.useReducer?.users);
+const users = useSelector((state) => state.userReducer?.users);
 
   console.log("Products:", products);
 
@@ -23,10 +23,12 @@ const users = useSelector((state) => state.useReducer?.users);
   console.log("Found product:", product,users);
 
 
-const DeleteHandler=()=>{
-  dispatch((asyncDeleteProduct(id)));
-  Navigate('/products')
-}
+const DeleteHandler = () => {
+  if (window.confirm("Are you sure you want to delete this product?")) {
+    dispatch(asyncDeleteProduct(id)); // ✅ this will now send DELETE /products/:id
+    Navigate('/products');            // ✅ redirects after success
+  }
+};
   const { register, reset, handleSubmit } = useForm({
 
     defaultValues:{
@@ -58,7 +60,7 @@ const DeleteHandler=()=>{
     <div className="w-full h-full flex">
       <img
         className="w-1/2 h-1/2 object-cover"
-        src={product.image}
+        src={product.image|| "https://via.placeholder.com/300?text=No+Image"}
         alt={product.title}
       />
       <div className="w-1/2 h-1/2 p-4">
@@ -98,7 +100,7 @@ const DeleteHandler=()=>{
         placeholder="category-name"
       />
       <button className=' px-4 py-2 mt-5 mb-5 bg-blue-800 w-[40%]'>Update Product</button>
-           <button className=' px-4 py-2 mt-5 mb-5 bg-red-800 w-[40%]' onClick={()=>DeleteHandler}>Delete</button>
+           <button className=' px-4 py-2 mt-5 mb-5 bg-red-800 w-[40%]' onClick={DeleteHandler}>Delete</button>
 
     </form>)}
       </div>

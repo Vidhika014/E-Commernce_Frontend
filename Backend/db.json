@@ -1,30 +1,18 @@
 {
   "products": [
     {
-      "id": "1",
-      "title": "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops",
-      "price": 109.95,
-      "description": "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday",
-      "category": "men's clothing",
-      "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+      "id": "LEyeLID1UqZ4wfBE_3XKk",
+      "image": "https://ae01.alicdn.com/kf/HTB1.C6sXovrK1RjSspcq6zzSXXaK/Women-s-Messenger-Bag-Luxury-Black-Clutch-Bag-Ladies-Handbags-Brand-Retro-Women-Shoulder-Bag-Sac.jpg",
+      "price": "2000",
+      "description": "",
+      "category": "women purse"
     },
     {
-      "id": "2",
-      "title": "Mens Casual Premium Slim Fit T-Shirts ",
-      "price": 22.3,
-      "description": "Slim-fitting style, contrast raglan long sleeve, three-button henley placket, light weight & soft fabric for breathable and comfortable wearing. And Solid stitched shirts with round neck made for durability and a great fit for casual fashion wear and diehard baseball fans. The Henley style round neckline includes a three-button placket.",
-      "category": "men's clothing",
-      "image": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_t.png",
-      "rating": {
-        "rate": 4.1,
-        "count": 259
-      }
-    },
-    {
-      "id": "5c27"
-    },
-    {
-      "id": "7c23"
+      "id": "g7f5kmLL1ziicTK2gmgwQ",
+      "image": "https://i.pinimg.com/736x/1e/93/52/1e935219d8c60d777af88738ab3b075e.jpg",
+      "price": "562",
+      "description": "good",
+      "category": "clothes"
     }
   ],
   "users": [
@@ -33,20 +21,67 @@
       "username": "Vidhika Rawat",
       "email": "vidhika@rawat",
       "password": "123456",
-      "isAdmin": true
-    },
-    {
-      "id": "DgI_V2-GGlP9zdEYbilD3",
-      "username": "",
-      "email": "",
-      "password": ""
+      "isAdmin": true,
+      "cart": [
+        {
+          "product": {
+            "product": {
+              "product": {
+                "product": {
+                  "product": {
+                    "product": {
+                      "id": "LEyeLID1UqZ4wfBE_3XKk",
+                      "image": "https://ae01.alicdn.com/kf/HTB1.C6sXovrK1RjSspcq6zzSXXaK/Women-s-Messenger-Bag-Luxury-Black-Clutch-Bag-Ladies-Handbags-Brand-Retro-Women-Shoulder-Bag-Sac.jpg",
+                      "price": "2000",
+                      "description": "",
+                      "category": "women purse"
+                    },
+                    "quantity": 3
+                  },
+                  "quantity": 4
+                },
+                "quantity": 5
+              },
+              "quantity": 6
+            },
+            "quantity": 7
+          },
+          "quantity": 8
+        },
+        {
+          "product": {
+            "product": {
+              "product": {
+                "product": {
+                  "product": {
+                    "product": {
+                      "id": "g7f5kmLL1ziicTK2gmgwQ",
+                      "image": "https://i.pinimg.com/736x/1e/93/52/1e935219d8c60d777af88738ab3b075e.jpg",
+                      "price": "562",
+                      "description": "good",
+                      "category": "clothes"
+                    },
+                    "quantity": 3
+                  },
+                  "quantity": 4
+                },
+                "quantity": 5
+              },
+              "quantity": 6
+            },
+            "quantity": 7
+          },
+          "quantity": 8
+        }
+      ]
     },
     {
       "id": "IA7bP41RFsOafmDkBmSmR",
       "username": "saurabh",
       "email": "sauarbh@mail",
       "password": "1234",
-      "isAdmin": false
+      "isAdmin": false,
+      "cart": []
     }
   ],
   "cart": []

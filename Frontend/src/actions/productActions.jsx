@@ -16,7 +16,7 @@ import { loadproduct } from '../reducers/productSlice';
   }
   export const asyncCreateProduct=(product)=>async(dispatch,getState)=>{
    try{
-    const {data}=await axios.post("/products");//pots the data and saves it on db.json
+    const {data}=await axios.post("/products",product);//pots the data and saves it on db.json
     dispatch(asyncLoadProduct());
    }
    catch(error)
@@ -26,7 +26,7 @@ import { loadproduct } from '../reducers/productSlice';
   }
  export const asyncUpdateProduct=(id,product)=>async(dispatch,getState)=>{
    try{
-    const {data}=await axios.patch("/products"+id,product);//pots the data and saves it on db.json
+    const {data}=await axios.patch(`/products/${id}`, product);//pots the data and saves it on db.json
     dispatch(asyncLoadProduct());
    }
    catch(error)
@@ -36,8 +36,8 @@ import { loadproduct } from '../reducers/productSlice';
   }
  export const asyncDeleteProduct=(id)=>async(dispatch,getState)=>{
    try{
-    const {data}=await axios.delete("/products"+id,product);//pots the data and saves it on db.json
-    dispatch(asyncLoadProduct());
+    await axios.delete(`/products/${id}`); // ✅ just the URL
+    dispatch(asyncLoadProduct());// reload product list after deletion
    }
    catch(error)
    {
